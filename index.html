@@ -1,558 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
-
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Official website for Orlando Magic NBA team and Seminole High School athletic programs. Follow games, events, news, and community updates.">
-    <meta name="keywords" content="Orlando Magic, Seminole High School, Basketball, Sports, Athletics">
-    <meta name="author" content="Orlando Magic & Seminole High School">
-    <title>Orlando Magic & Seminole High School - Official Website</title>
-    <link rel="canonical" href="https://jaequanelmore-lang.github.io/orlando-magic-seminole-hs-website/">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Orlando Magic & Seminole High School">
-    <meta property="og:description" content="Official website celebrating the Orlando Magic and Seminole High School athletic excellence.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1546519227-7a46d19cd819?w=1200&q=80">
-    <meta property="og:type" content="website">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes bounce-slow {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .animate-slide-left {
-            animation: slideInLeft 0.8s ease;
-        }
-
-        .animate-slide-right {
-            animation: slideInRight 0.8s ease;
-        }
-
-        .animate-fade-in {
-            animation: fadeIn 1s ease;
-        }
-
-        .animate-bounce-slow {
-            animation: bounce-slow 3s ease-in-out infinite;
-        }
-
-        .nav-link {
-            position: relative;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #fdb827;
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .section-title {
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, #fdb827 0%, #ff9f43 100%);
-            border-radius: 2px;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .backdrop-blur-sm {
-            backdrop-filter: blur(4px);
-        }
-
-        .mobile-menu-enter {
-            animation: slideInLeft 0.3s ease;
-        }
-
-        .scroll-to-top {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .scroll-to-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Royal Live Oaks | Basketball Stats</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#2b3b54;--text:#f4f7fb;--muted:#9fb0c6;--accent:#f0b429;--green:#38c793;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#111d30);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{padding:24px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#0c1525}
+.top{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:14px;background:var(--accent);color:#101827;display:grid;place-items:center;font-weight:900;font-size:19px}
+h1{font-size:clamp(21px,3vw,30px);margin:0}.sub{color:var(--muted);margin:3px 0 0}
+button,input,select{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:#111827}button.secondary{background:#263750;color:var(--text);border:1px solid var(--line)}button.danger{background:#4a2630;color:#ffd9dd;border:1px solid #77404b}button:disabled{opacity:.45;cursor:not--allowed}
+main{max-width:1400px;margin:24px auto;padding:0 clamp(12px,3vw,32px) 50px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{background:transparent;border:1px solid var(--line);color:var(--muted)}.tab.active{background:var(--accent);color:#111827;border-color:var(--accent)}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.card h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:var(--panel2);padding:14px;border-radius:11px}.metric strong{display:block;font-size:25px}.metric span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+input,select{width:100%;background:#0d1727;border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:8px;min-width:0}
+.field{flex:1;min-width:140px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.actions button{padding:11px 6px;font-size:13px}.actions .miss{background:#263750;color:#d9e4f2;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:var(--panel)}
+.tablewrap{overflow:auto;max-width:100%}.empty{padding:24px;text-align:center;color:var(--muted)}
+.play{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.play:last-child{border:0}.period{background:var(--panel2);border-radius:8px;text-align:center;padding:7px;font-size:12px;color:var(--muted)}.play small{color:var(--muted);display:block}.play .undo{padding:6px 9px;font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#263750;color:#dce8f7;font-size:11px;font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:850px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.actions{grid-template-columns:repeat(2,1fr)}.play{grid-template-columns:48px 1fr auto}}
+</style>
 </head>
-<body class="bg-gradient-to-br from-blue-50 via-slate-50 to-blue-100">
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">RLO</div><div><h1>Royal Live Oaks Basketball</h1><p class="sub">Season Stats & Play-by-Play Tracker</p></div></div>
+  <div class="row"><button class="secondary" id="exportBtn">Export season CSV</button><button id="newGameTop">＋ New Game</button></div>
+</div></header>
+<main>
+<nav class="tabs">
+ <button class="tab active" data-tab="dashboard">Dashboard</button>
+ <button class="tab" data-tab="live">Live Game Tracker</button>
+ <button class="tab" data-tab="players">Players</button>
+ <button class="tab" data-tab="games">Games & History</button>
+ <button class="tab" data-tab="film">Game Film</button>
+</nav>
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-gradient-to-r from-slate-900 via-blue-900 to-blue-700 shadow-lg backdrop-blur-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-basketball text-amber-400 text-2xl"></i>
-                    <div class="text-xl sm:text-2xl font-black bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent tracking-wider">
-                        MAGIC & SEMINOLES
-                    </div>
-                </div>
+<section class="view active" id="dashboard">
+ <div class="grid">
+  <div class="card span-12"><div class="row between"><div><h2>Season Overview</h2><div class="muted" id="seasonLabel">Your season at a glance</div></div><span class="pill" id="gameCount">0 games</span></div>
+   <div class="stats" style="margin-top:14px">
+    <div class="metric"><strong id="wins">0</strong><span>Wins</span></div><div class="metric"><strong id="losses">0</strong><span>Losses</span></div><div class="metric"><strong id="teamPPG">0.0</strong><span>Points / game</span></div><div class="metric"><strong id="teamRPG">0.0</strong><span>Rebounds / game</span></div>
+   </div>
+  </div>
+  <div class="card span-7"><h2>Team Season Totals</h2><div class="stats" id="teamTotals"></div></div>
+  <div class="card span-5"><h2>Top Scorers</h2><div id="topScorers" class="empty">Add players and record stats to see leaders.</div></div>
+  <div class="card span-12"><h2>Recent Games</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th>Score</th><th>Record</th></tr></thead><tbody id="recentGames"></tbody></table></div></div>
+ </div>
+</section>
 
-             
-                <button id="myButton">Click Me</button>
-                <p id="message">Hello</p>
-                
-                <!-- Desktop Menu -->
-                <ul class="hidden md:flex gap-8 list-none">
-                    <li><a href="#home" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Home</a></li>
-                    <li><a href="#magic" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Orlando Magic</a></li>
-                    <li><a href="#seminoles" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Seminoles</a></li>
-                    <li><a href="#gallery" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Gallery</a></li>
-                    <li><a href="#news" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">News</a></li>
-                    <li><a href="#events" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Events</a></li>
-                    <li><a href="#contact" class="nav-link text-white font-semibold hover:text-amber-400 transition-colors text-sm lg:text-base">Contact</a></li>
-                </ul>
+<section class="view" id="live">
+ <div class="grid">
+  <div class="card span-12">
+   <div class="row between"><div><h2>Game Control</h2><div class="muted" id="activeGameText">No game selected. Start a new game.</div></div><div class="row"><button class="secondary" id="finishGame">Finish Game</button><button id="newGameLive">＋ New Game</button></div></div>
+   <div class="stats" style="margin-top:14px">
+    <div class="metric"><strong id="ourScore">0</strong><span>Royal Live Oaks</span></div><div class="metric"><strong id="oppScore">0</strong><span>Opponent</span></div><div class="metric"><strong id="periodDisplay">—</strong><span>Period</span></div><div class="metric"><strong id="playCount">0</strong><span>Plays logged</span></div>
+   </div>
+  </div>
+  <div class="card span-5">
+   <h2>Record a Play</h2>
+   <div class="formgrid">
+    <div class="field"><label>Player</label><select id="playerSelect"></select></div>
+    <div class="field"><label>Period</label><select id="period"><option>1</option><option>2</option><option>3</option><option>4</option><option>OT</option></select></div>
+    <div class="field"><label>Game clock (optional)</label><input id="clock" placeholder="e.g. 4:32"></div>
+    <div class="field"><label>Assist by (optional)</label><select id="assistSelect"><option value="">No assist</option></select></div>
+   </div>
+   <label style="margin-top:16px">Scoring plays</label><div class="actions">
+    <button data-action="2PM">2PT Made</button><button data-action="3PM">3PT Made</button><button data-action="FTM">Free Throw Made</button>
+    <button class="miss" data-action="2PA">2PT Missed</button><button class="miss" data-action="3PA">3PT Missed</button><button class="miss" data-action="FTA">Free Throw Missed</button>
+   </div>
+   <label style="margin-top:16px">Other plays</label><div class="actions">
+    <button class="secondary" data-action="OREB">Off. Rebound</button><button class="secondary" data-action="DREB">Def. Rebound</button><button class="secondary" data-action="AST">Assist</button>
+    <button class="secondary" data-action="STL">Steal</button><button class="secondary" data-action="BLK">Block</button><button class="secondary" data-action="TOV">Turnover</button>
+    <button class="secondary" data-action="PF">Personal Foul</button><button class="secondary" data-action="CHARGE">Charge Taken</button><button class="secondary" data-action="FOUL_DRAWN">Foul Drawn</button>
+   </div>
+   <div class="note">For a made basket with an assist, choose the scorer, select the assister, then tap the made-shot button. The scorer and assister are both credited.</div>
+   <div class="row" style="margin-top:16px"><div class="field"><label>Opponent score adjustment</label><input id="oppAdjust" type="number" min="0" placeholder="Points scored by opponent"></div><button class="secondary" id="addOpp" style="align-self:end">Add points</button></div>
+  </div>
+  <div class="card span-7"><div class="row between"><h2>Play-by-Play</h2><span class="pill" id="logStatus">Live log</span></div><div id="playLog"><div class="empty">No plays recorded yet.</div></div></div>
+ </div>
+</section>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl hover:text-amber-400 transition-colors">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
+<section class="view" id="players">
+ <div class="grid">
+  <div class="card span-4"><h2>Add a Player</h2><div class="field"><label>Player name</label><input id="newPlayerName" placeholder="First and last name"></div><div class="field" style="margin-top:10px"><label>Jersey number</label><input id="newPlayerNumber" type="number" min="0" placeholder="e.g. 3"></div><button id="addPlayer" style="margin-top:14px;width:100%">Add to Roster</button><p class="note">Roster changes are saved in this browser automatically.</p></div>
+  <div class="card span-8"><h2>Player Season Statistics</h2><div class="tablewrap"><table><thead><tr><th>#</th><th>Player</th><th>GP</th><th>PTS</th><th>PPG</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>FG</th><th>3PT</th><th>FT</th></tr></thead><tbody id="playerStats"></tbody></table></div></div>
+  <div class="card span-12"><h2>Individual Player Game Log</h2><div class="row"><div class="field"><label>Select player</label><select id="playerGameSelect"></select></div></div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Date</th><th>Opponent</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>FG</th><th>3PT</th><th>FT</th></tr></thead><tbody id="playerGameLog"></tbody></table></div></div>
+ </div>
+</section>
 
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-blue-600">
-                <ul class="flex flex-col gap-4 list-none">
-                    <li><a href="#home" class="text-white font-semibold hover:text-amber-400 transition-colors block">Home</a></li>
-                    <li><a href="#magic" class="text-white font-semibold hover:text-amber-400 transition-colors block">Orlando Magic</a></li>
-                    <li><a href="#seminoles" class="text-white font-semibold hover:text-amber-400 transition-colors block">Seminoles</a></li>
-                    <li><a href="#gallery" class="text-white font-semibold hover:text-amber-400 transition-colors block">Gallery</a></li>
-                    <li><a href="#news" class="text-white font-semibold hover:text-amber-400 transition-colors block">News</a></li>
-                    <li><a href="#events" class="text-white font-semibold hover:text-amber-400 transition-colors block">Events</a></li>
-                    <li><a href="#contact" class="text-white font-semibold hover:text-amber-400 transition-colors block">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<section class="view" id="games">
+ <div class="grid">
+  <div class="card span-12"><div class="row between"><h2>Season Game History</h2><button id="newGameHistory">＋ New Game</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Our score</th><th>Opp. score</th><th>Result</th><th>Status</th><th></th></tr></thead><tbody id="gameHistory"></tbody></table></div></div>
+  <div class="card span-12"><h2>Selected Game Box Score</h2><div class="muted" id="boxScoreTitle">Choose a game from the history above.</div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>#</th><th>Player</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>FG</th><th>3PT</th><th>FT</th></tr></thead><tbody id="boxScore"></tbody></table></div></div>
+ </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-700 text-white py-16 sm:py-20 mb-8 rounded-b-3xl shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-                <div class="flex-1 animate-slide-left">
-                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6 drop-shadow-lg leading-tight">
-                        Orlando Magic & Seminole High School
-                    </h1>
-                    <p class="text-lg sm:text-2xl mb-6 sm:mb-8 opacity-95 font-light">Celebrating Excellence in Sports and Education</p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button class="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-base sm:text-lg explore-btn">
-                            Explore More
-                        </button>
-                        <a href="#contact" class="bg-white bg-opacity-20 border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold hover:bg-opacity-30 transition-all duration-300 text-base sm:text-lg text-center">
-                            Get In Touch
-                        </a>
-                    </div>
-                </div>
-                <div class="flex-1 animate-slide-right w-full md:w-auto">
-                    <img src="https://images.unsplash.com/photo-1546519227-7a46d19cd819?w=800&q=80" alt="Basketball Arena" class="w-full rounded-2xl shadow-2xl border-4 border-amber-400 hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="view" id="film">
+ <div class="grid">
+  <div class="card span-5">
+   <h2>Add Game Film</h2>
+   <div class="field"><label>Film title</label><input id="filmTitle" placeholder="e.g. vs Ridgeland — 2nd half"></div>
+   <div class="formgrid" style="margin-top:12px">
+    <div class="field"><label>Link (YouTube, Hudl, Drive, etc.)</label><input id="filmUrl" type="url" placeholder="https://..."></div>
+    <div class="field"><label>Player (optional)</label><select id="filmPlayer"><option value="">Whole team / no player</option></select></div>
+    <div class="field"><label>Related game (optional)</label><select id="filmGame"><option value="">No game selected</option></select></div>
+    <div class="field"><label>Play timestamp (optional)</label><input id="filmTime" placeholder="e.g. 3:42 or 00:45"></div>
+   </div>
+   <div class="field" style="margin-top:12px"><label>Notes / play description</label><input id="filmNotes" placeholder="e.g. transition layup, defensive stop"></div>
+   <div class="divider" style="height:1px;background:var(--line);margin:16px 0"></div>
+   <label>Or upload a video clip</label>
+   <input id="filmFile" type="file" accept="video/*">
+   <p class="note">You can add a link or upload a clip. Large video uploads are stored in this browser and may use significant device storage. For full games, a YouTube or Hudl link is usually easier.</p>
+   <button id="saveFilm" style="width:100%;margin-top:14px">＋ Save Film</button>
+   <p class="note">For YouTube links, the tracker will show an embedded player when possible. Other platforms open in a new tab if they don't allow embedding.</p>
+  </div>
+  <div class="card span-7">
+   <div class="row between"><h2>Film Library</h2><span class="pill" id="filmCount">0 clips</span></div>
+   <div id="filmList"><div class="empty">No film added yet. Paste a link or upload a clip.</div></div>
+  </div>
+ </div>
+</section>
 
-    <!-- Quick Stats Bar -->
-    <section class="py-8 bg-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="text-center">
-                    <div class="text-3xl font-black text-blue-700">35+</div>
-                    <p class="text-gray-600 font-semibold">Years Strong</p>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-black text-blue-700">1000+</div>
-                    <p class="text-gray-600 font-semibold">Fans & Students</p>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-black text-blue-700">50+</div>
-                    <p class="text-gray-600 font-semibold">Athletes</p>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-black text-blue-700">100%</div>
-                    <p class="text-gray-600 font-semibold">Dedication</p>
-                </div>
-            </div>
-        </div>
-    </section>
+</main>
+<script>
+const KEY='rloBasketballTrackerV1';
+const emptyState=()=>({players:[],games:[],activeGameId:null});
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||emptyState()}catch(e){return emptyState()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function activeGame(){return state.games.find(g=>g.id===state.activeGameId)||null}
+function blankStats(){return {pts:0,fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0,reb:0,oreb:0,dreb:0,ast:0,stl:0,blk:0,tov:0,pf:0,charge:0,fd:0}}
+function gameStats(g,pid){let s=blankStats();(g.plays||[]).filter(x=>x.playerId===pid).forEach(x=>applyStat(s,x.action));return s}
+function seasonStats(pid){let s=blankStats(),gp=0;state.games.forEach(g=>{if((g.plays||[]).some(p=>p.playerId===pid))gp++;let x=gameStats(g,pid);Object.keys(s).forEach(k=>s[k]+=x[k])});return {...s,gp}}
+function applyStat(s,a){switch(a){case'2PM':s.pts+=2;s.fgm++;s.fga++;break;case'3PM':s.pts+=3;s.fgm++;s.fga++;s.tpm++;s.tpa++;break;case'FTM':s.pts++;s.ftm++;s.fta++;break;case'2PA':s.fga++;break;case'3PA':s.fga++;s.tpa++;break;case'FTA':s.fta++;break;case'OREB':s.reb++;s.oreb++;break;case'DREB':s.reb++;s.dreb++;break;case'AST':s.ast++;break;case'STL':s.stl++;break;case'BLK':s.blk++;break;case'TOV':s.tov++;break;case'PF':s.pf++;break;case'CHARGE':s.charge++;break;case'FOUL_DRAWN':s.fd++;break}}
+function playerName(pid){return state.players.find(p=>p.id===pid)?.name||'Unknown player'}
+function fmtPct(m,a){return a?Math.round(m/a*100)+'%':'—'}
+function totalScore(g){return g.plays.reduce((n,p)=>n+(p.action==='2PM'?2:p.action==='3PM'?3:p.action==='FTM'?1:0),0)}
+function result(g){if(!g.finished)return'In progress';let a=totalScore(g),b=g.opponentScore||0;return a>b?'W':a<b?'L':'T'}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function newGame(){let opponent=prompt('Who are you playing?');if(!opponent)return;let date=prompt('Game date (YYYY-MM-DD):',new Date().toISOString().slice(0,10));if(!date)return;let g={id:id(),opponent,date,opponentScore:0,plays:[],finished:false};state.games.unshift(g);state.activeGameId=g.id;save();switchTab('live')}
+['newGameTop','newGameLive','newGameHistory'].forEach(x=>document.getElementById(x).onclick=newGame);
+document.getElementById('addPlayer').onclick=()=>{let name=document.getElementById('newPlayerName').value.trim(),number=document.getElementById('newPlayerNumber').value.trim();if(!name){alert('Enter a player name.');return}state.players.push({id:id(),name,number});document.getElementById('newPlayerName').value='';document.getElementById('newPlayerNumber').value='';save()};
+function record(action){let g=activeGame();if(!g){alert('Start or select a game first.');return}if(g.finished){alert('This game is finished.');return}let pid=document.getElementById('playerSelect').value;if(!pid){alert('Add players to your roster first.');return}let assist=document.getElementById('assistSelect').value;let play={id:id(),playerId:pid,action,period:document.getElementById('period').value,clock:document.getElementById('clock').value.trim(),assistId:assist||null,at:new Date().toISOString()};g.plays.push(play);if(assist&&(action==='2PM'||action==='3PM'))g.plays.push({...play,id:id(),playerId:assist,action:'AST',assistId:null,credited:true});save()}
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>record(b.dataset.action));
+document.getElementById('addOpp').onclick=()=>{let g=activeGame(),n=Number(document.getElementById('oppAdjust').value);if(!g||!Number.isFinite(n)||n<1){alert('Select a game and enter opponent points.');return}g.opponentScore=(g.opponentScore||0)+n;document.getElementById('oppAdjust').value='';save()};
+document.getElementById('finishGame').onclick=()=>{let g=activeGame();if(!g)return alert('No active game.');if(confirm('Mark this game as finished?')){g.finished=true;save()}};
+function undoPlay(pid){let g=activeGame();if(!g)return;let i=g.plays.findIndex(p=>p.id===pid);if(i<0)return;let p=g.plays[i];g.plays.splice(i,1);if(p.action==='2PM'||p.action==='3PM'){let ai=g.plays.findIndex(x=>x.credited&&x.action==='AST'&&x.playerId===p.assistId&&x.period===p.period&&x.clock===p.clock);if(ai>=0)g.plays.splice(ai,1)}save()}
+function render(){
+ const g=activeGame();let wins=0,losses=0,allPts=0,allReb=0,finished=state.games.filter(x=>x.finished);
+ finished.forEach(x=>{if(result(x)==='W')wins++;if(result(x)==='L')losses++});
+ state.games.forEach(x=>{allPts+=totalScore(x);state.players.forEach(p=>allReb+=gameStats(x,p.id).reb)});
+ document.getElementById('wins').textContent=wins;document.getElementById('losses').textContent=losses;document.getElementById('gameCount').textContent=finished.length+' completed games';
+ document.getElementById('teamPPG').textContent=finished.length?(finished.reduce((a,x)=>a+totalScore(x),0)/finished.length).toFixed(1):'0.0';
+ document.getElementById('teamRPG').textContent=finished.length?(finished.reduce((a,x)=>a+state.players.reduce((n,p)=>n+gameStats(x,p.id).reb,0),0)/finished.length).toFixed(1):'0.0';
+ let totals=state.players.reduce((s,p)=>{let x=seasonStats(p.id);Object.keys(blankStats()).forEach(k=>s[k]+=x[k]);return s},blankStats());
+ document.getElementById('teamTotals').innerHTML=[['PTS',totals.pts],['REB',totals.reb],['AST',totals.ast],['STL',totals.stl],['BLK',totals.blk],['TOV',totals.tov],['FG%',fmtPct(totals.fgm,totals.fga)],['3P%',fmtPct(totals.tpm,totals.tpa)]].map(([k,v])=>`<div class="metric"><strong>${v}</strong><span>${k}</span></div>`).join('');
+ let leaders=state.players.map(p=>({p,s:seasonStats(p.id)})).sort((a,b)=>b.s.pts-a.s.pts).slice(0,5);
+ document.getElementById('topScorers').innerHTML=leaders.length?leaders.map((x,i)=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${i+1}. ${x.p.name} <small class="muted">#${x.p.number||'—'}</small></span><strong>${x.s.pts} PTS</strong></div>`).join(''):'<div class="empty">Add players and record stats to see leaders.</div>';
+ document.getElementById('activeGameText').textContent=g?`${g.date} · vs ${g.opponent}${g.finished?' · Finished':' · Live'}`:'No game selected. Start a new game.';
+ document.getElementById('ourScore').textContent=g?totalScore(g):0;document.getElementById('oppScore').textContent=g?(g.opponentScore||0):0;document.getElementById('periodDisplay').textContent=g?(g.plays.at(-1)?.period||'1'):'—';document.getElementById('playCount').textContent=g?g.plays.length:0;
+ document.getElementById('playLog').innerHTML=g&&g.plays.length?[...g.plays].reverse().map(p=>`<div class="play"><div class="period">P${p.period}<small>${p.clock||''}</small></div><div><strong>${playerName(p.playerId)}</strong> · ${actionLabel(p.action)}${p.action==='2PM'||p.action==='3PM'?'': ''}${p.credited?' <span class="pill">Assist credit</span>':''}<small>${p.assistId?'Assist: '+playerName(p.assistId):''}</small></div><button class="danger undo" onclick="undoPlay('${p.id}')">Undo</button></div>`).join(''):'<div class="empty">No plays recorded yet.</div>';
+ const opts=state.players.map(p=>`<option value="${p.id}">${p.name} ${p.number?'#'+p.number:''}</option>`).join('');
+ document.getElementById('playerSelect').innerHTML=opts||'<option value="">Add players first</option>';document.getElementById('assistSelect').innerHTML='<option value="">No assist</option>'+opts;
+ document.getElementById('playerGameSelect').innerHTML=opts||'<option value="">No players</option>';
+ document.getElementById('playerStats').innerHTML=state.players.length?state.players.map(p=>{let s=seasonStats(p.id);return `<tr><td>${p.number||'—'}</td><td>${p.name}</td><td>${s.gp}</td><td>${s.pts}</td><td>${s.gp?(s.pts/s.gp).toFixed(1):'0.0'}</td><td>${s.reb}</td><td>${s.ast}</td><td>${s.stl}</td><td>${s.blk}</td><td>${s.tov}</td><td>${s.fgm}/${s.fga}</td><td>${s.tpm}/${s.tpa}</td><td>${s.ftm}/${s.fta}</td></tr>`}).join(''):'<tr><td colspan="13" class="empty">Add your roster to begin.</td></tr>';
+ document.getElementById('recentGames').innerHTML=state.games.slice(0,5).map(x=>`<tr><td>${x.date}</td><td>${x.opponent}</td><td>${result(x)}</td><td>${totalScore(x)}–${x.opponentScore||0}</td><td>${wins}-${losses}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No games recorded yet.</td></tr>';
+ document.getElementById('gameHistory').innerHTML=state.games.map(x=>`<tr><td>${x.date}</td><td>${x.opponent}</td><td>${totalScore(x)}</td><td>${x.opponentScore||0}</td><td>${result(x)}</td><td>${x.finished?'Final':'In progress'}</td><td><button class="secondary" onclick="selectGame('${x.id}')">Open</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Create your first game.</td></tr>';
+ renderPlayerLog();if(window.selectedBoxGame)renderBox(window.selectedBoxGame);
+}
+function actionLabel(a){return ({'2PM':'2-point make','3PM':'3-point make','FTM':'Free throw made','2PA':'2-point miss','3PA':'3-point miss','FTA':'Free throw miss','OREB':'Offensive rebound','DREB':'Defensive rebound','AST':'Assist','STL':'Steal','BLK':'Block','TOV':'Turnover','PF':'Personal foul','CHARGE':'Charge taken','FOUL_DRAWN':'Foul drawn'})[a]||a}
+function renderPlayerLog(){let pid=document.getElementById('playerGameSelect').value;let rows=[];state.games.forEach(g=>{let s=gameStats(g,pid);if(s.gp||s.pts||s.reb||s.ast||s.fga||s.fta)rows.push(`<tr><td>${g.date}</td><td>${g.opponent}</td><td>${s.pts}</td><td>${s.reb}</td><td>${s.ast}</td><td>${s.stl}</td><td>${s.blk}</td><td>${s.tov}</td><td>${s.fgm}/${s.fga}</td><td>${s.tpm}/${s.tpa}</td><td>${s.ftm}/${s.fta}</td></tr>`)});document.getElementById('playerGameLog').innerHTML=rows.join('')||'<tr><td colspan="11" class="empty">No stats for this player yet.</td></tr>'}
+document.getElementById('playerGameSelect').onchange=renderPlayerLog;
+function selectGame(gid){state.activeGameId=gid;window.selectedBoxGame=gid;save();switchTab('games');renderBox(gid)}
+function renderBox(gid){let g=state.games.find(x=>x.id===gid);if(!g)return;document.getElementById('boxScoreTitle').textContent=`${g.date} vs ${g.opponent} · ${totalScore(g)}–${g.opponentScore||0}`;document.getElementById('boxScore').innerHTML=state.players.map(p=>{let s=gameStats(g,p.id);return `<tr><td>${p.number||'—'}</td><td>${p.name}</td><td>${s.pts}</td><td>${s.reb}</td><td>${s.ast}</td><td>${s.stl}</td><td>${s.blk}</td><td>${s.tov}</td><td>${s.fgm}/${s.fga}</td><td>${s.tpm}/${s.tpa}</td><td>${s.ftm}/${s.fta}</td></tr>`}).join('')}
+document.getElementById('exportBtn').onclick=()=>{let rows=[['Date','Opponent','Player','Number','PTS','REB','AST','STL','BLK','TOV','FGM','FGA','3PM','3PA','FTM','FTA']];state.games.forEach(g=>state.players.forEach(p=>{let s=gameStats(g,p.id);rows.push([g.date,g.opponent,p.name,p.number,s.pts,s.reb,s.ast,s.stl,s.blk,s.tov,s.fgm,s.fga,s.tpm,s.tpa,s.ftm,s.fta])}));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='royal-live-oaks-season-stats.csv';a.click();URL.revokeObjectURL(a.href)};
 
-    <!-- Orlando Magic Section -->
-    <section id="magic" class="py-16 sm:py-20 bg-gradient-to-b from-blue-50 to-blue-100 rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">🏀 Orlando Magic</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-100 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1627873649417-af48de40cb2e?w=600&q=80" alt="Magic Logo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">About the Magic</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">The Orlando Magic is a professional basketball team based in Orlando, Florida. Playing in the Eastern Conference of the NBA, the Magic has a rich history of excellence and passionate fan support.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">Learn More →</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-100 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1518611505868-d2b91cd57c08?w=600&q=80" alt="Team Players" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">Current Roster</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">The Magic features some of the most talented players in the NBA, competing at the highest level of professional basketball with determination and skill.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">View Roster →</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-100 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=600&q=80" alt="Arena" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">Amway Center</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Home to the Orlando Magic, the Amway Center is a state-of-the-art arena that hosts thrilling games and world-class entertainment throughout the season.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">Visit Venue →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// Game film library: link records use localStorage; uploaded video files use IndexedDB.
+const FILM_DB='rloFilmFilesV1';
+function openFilmDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open(FILM_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('clips'))req.result.createObjectStore('clips')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putFilmFile(key,file){let db=await openFilmDB();return new Promise((resolve,reject)=>{let tx=db.transaction('clips','readwrite');tx.objectStore('clips').put(file,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getFilmFile(key){let db=await openFilmDB();return new Promise((resolve,reject)=>{let tx=db.transaction('clips','readonly'),r=tx.objectStore('clips').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function deleteFilmFile(key){let db=await openFilmDB();return new Promise((resolve,reject)=>{let tx=db.transaction('clips','readwrite');tx.objectStore('clips').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function filmEmbed(url){
+ try{
+  let u=new URL(url),id='';
+  if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);
+  else if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(u.pathname.startsWith('/shorts/'))id=u.pathname.split('/')[2]||'';else if(u.pathname.startsWith('/embed/'))id=u.pathname.split('/')[2]||''}
+  return id?`<div style="position:relative;padding-top:56.25%;margin-top:10px"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}" title="Game film" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px"></iframe></div>`:'';
+ }catch(e){return ''}
+}
+function fillFilmSelectors(){
+ let po=state.players.map(p=>`<option value="${p.id}">${p.name}${p.number?' #'+p.number:''}</option>`).join('');
+ let go=state.games.map(g=>`<option value="${g.id}">${g.date} vs ${g.opponent}</option>`).join('');
+ document.getElementById('filmPlayer').innerHTML='<option value="">Whole team / no player</option>'+po;
+ document.getElementById('filmGame').innerHTML='<option value="">No game selected</option>'+go;
+}
+function getFilms(){return state.films||(state.films=[])}
+async function renderFilms(){
+ fillFilmSelectors();let films=getFilms();document.getElementById('filmCount').textContent=films.length+' clips';
+ let host=document.getElementById('filmList');
+ if(!films.length){host.innerHTML='<div class="empty">No film added yet. Paste a link or upload a clip.</div>';return}
+ host.innerHTML='';
+ for(let f of [...films].reverse()){
+  let game=state.games.find(g=>g.id===f.gameId),player=f.playerId?playerName(f.playerId):'Whole team';
+  let wrap=document.createElement('div');wrap.className='card';wrap.style.marginBottom='12px';wrap.style.padding='14px';
+  let meta=[player,game?`vs ${game.opponent}`:'',f.time?`At ${f.time}`:''].filter(Boolean).join(' · ');
+  let content=`<div class="row between"><div><strong>${escapeFilm(f.title||'Untitled film')}</strong><div class="muted" style="font-size:12px">${escapeFilm(meta)}</div></div><button class="danger" data-delete-film="${f.id}">Delete</button></div>`;
+  if(f.fileKey){content+=`<div class="muted" style="margin-top:8px">Uploaded video clip</div><video controls preload="metadata" style="width:100%;max-height:360px;border-radius:10px;margin-top:8px" id="video-${f.id}"></video>`}
+  else if(f.url){let embed=filmEmbed(f.url);content+=embed||`<p style="margin:12px 0"><a href="${escapeFilm(f.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Open video link ↗</a></p>`}
+  if(f.notes)content+=`<p class="muted" style="margin:10px 0 0">${escapeFilm(f.notes)}</p>`;
+  wrap.innerHTML=content;host.appendChild(wrap);
+  if(f.fileKey){try{let file=await getFilmFile(f.fileKey);if(file){let video=wrap.querySelector('video');video.src=URL.createObjectURL(file)}}catch(e){}}
+ }
+ host.querySelectorAll('[data-delete-film]').forEach(b=>b.onclick=async()=>{let f=getFilms().find(x=>x.id===b.dataset.deleteFilm);if(!f)return;if(!confirm('Delete this film entry?'))return;if(f.fileKey){try{await deleteFilmFile(f.fileKey)}catch(e){}}state.films=getFilms().filter(x=>x.id!==f.id);save();renderFilms()});
+}
+function escapeFilm(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('saveFilm').onclick=async()=>{
+ let title=document.getElementById('filmTitle').value.trim(),url=document.getElementById('filmUrl').value.trim(),file=document.getElementById('filmFile').files[0];
+ if(!url&&!file){alert('Paste a video link or choose a video file.');return}
+ if(url){try{new URL(url)}catch(e){alert('Enter a complete video link beginning with https://');return}}
+ let fileKey=file?id():null;
+ try{if(file)await putFilmFile(fileKey,file)}catch(e){alert('Could not save this video in browser storage. Try a smaller clip or use a video link instead.');return}
+ getFilms().push({id:id(),title:title||(file?file.name:'Game film'),url, fileKey,playerId:document.getElementById('filmPlayer').value,gameId:document.getElementById('filmGame').value,time:document.getElementById('filmTime').value.trim(),notes:document.getElementById('filmNotes').value.trim(),createdAt:new Date().toISOString()});
+ ['filmTitle','filmUrl','filmTime','filmNotes','filmFile'].forEach(x=>document.getElementById(x).value='');save();renderFilms();
+};
+const originalRender=render;
+render=function(){originalRender();if(document.getElementById('film'))renderFilms()};
 
-    <!-- Seminole High School Section -->
-    <section id="seminoles" class="py-16 sm:py-20 bg-white rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">🏫 Seminole High School</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-gradient-to-br from-blue-50 to-slate-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-200 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="School Building" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">School Spirit</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Seminole High School is home to the Seminoles, a proud athletic program with a strong tradition of excellence, academic achievement, and community involvement.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">Discover More →</a>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-br from-blue-50 to-slate-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-200 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="High School Athletes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">Athletic Programs</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">From basketball to football, track to soccer, Seminole High School offers diverse athletic opportunities for students to develop their skills and compete at high levels.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">View Programs →</a>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-br from-blue-50 to-slate-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-4 transition-all duration-300 border border-blue-200 group">
-                    <div class="relative overflow-hidden h-64">
-                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&q=80" alt="Team Celebration" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-blue-700 mb-2">Community</h3>
-                        <p class="text-gray-700 text-sm sm:text-base leading-relaxed">The Seminole community represents school pride, teamwork, and dedication. Students, athletes, and families come together to support their teams and celebrate achievements.</p>
-                        <a href="#" class="inline-block mt-4 text-blue-700 font-bold hover:text-amber-400 transition-colors">Join Us →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- News Section -->
-    <section id="news" class="py-16 sm:py-20 bg-gradient-to-b from-slate-50 to-blue-50 rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">📰 Latest News</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <article class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 overflow-hidden">
-                    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-4">
-                        <span class="text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1 rounded-full">BREAKING</span>
-                        <h3 class="text-xl font-bold mt-3">Magic Advances in Playoff Race</h3>
-                    </div>
-                    <p class="p-4 text-gray-700 text-sm">The Orlando Magic secured a crucial victory this weekend, moving closer to playoff contention. Key performances from star players highlight the team's strong momentum.</p>
-                    <div class="px-4 pb-4"><a href="#" class="text-blue-600 font-bold text-sm hover:text-amber-400 transition-colors">Read Full Story →</a></div>
-                </article>
-                <article class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 overflow-hidden">
-                    <div class="bg-gradient-to-r from-slate-600 to-slate-800 text-white p-4">
-                        <span class="text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1 rounded-full">SPORTS</span>
-                        <h3 class="text-xl font-bold mt-3">Seminole Athletes Win Championship</h3>
-                    </div>
-                    <p class="p-4 text-gray-700 text-sm">Seminole High School athletes captured the district championship in multiple sports this season. Congratulations to all our talented competitors!</p>
-                    <div class="px-4 pb-4"><a href="#" class="text-blue-600 font-bold text-sm hover:text-amber-400 transition-colors">Read Full Story →</a></div>
-                </article>
-                <article class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 overflow-hidden">
-                    <div class="bg-gradient-to-r from-blue-600 to-slate-700 text-white p-4">
-                        <span class="text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1 rounded-full">COMMUNITY</span>
-                        <h3 class="text-xl font-bold mt-3">Community Appreciation Night</h3>
-                    </div>
-                    <p class="p-4 text-gray-700 text-sm">Join us for a special community appreciation event celebrating our athletes and supporters. Special discounts and activities available for all!</p>
-                    <div class="px-4 pb-4"><a href="#" class="text-blue-600 font-bold text-sm hover:text-amber-400 transition-colors">Learn More →</a></div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Events Section -->
-    <section id="events" class="py-16 sm:py-20 bg-white rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">📅 Upcoming Events</h2>
-            <div class="space-y-4">
-                <div class="bg-gradient-to-r from-blue-50 to-slate-50 border-l-4 border-blue-700 p-6 rounded-lg hover:shadow-lg transition-all duration-300">
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-2">🏀 Orlando Magic vs Miami Heat</h3>
-                            <p class="text-gray-600 font-semibold flex items-center gap-2">
-                                <i class="fas fa-calendar text-blue-700"></i> March 15, 2024 • 7:30 PM
-                            </p>
-                            <p class="text-gray-600 flex items-center gap-2 mt-1">
-                                <i class="fas fa-map-marker text-amber-400"></i> Amway Center, Orlando
-                            </p>
-                        </div>
-                        <a href="#" class="bg-blue-700 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-800 transition-colors whitespace-nowrap">Get Tickets</a>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-r from-slate-50 to-blue-50 border-l-4 border-slate-700 p-6 rounded-lg hover:shadow-lg transition-all duration-300">
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-2">🏈 Seminole High School Football Game</h3>
-                            <p class="text-gray-600 font-semibold flex items-center gap-2">
-                                <i class="fas fa-calendar text-blue-700"></i> March 22, 2024 • 7:00 PM
-                            </p>
-                            <p class="text-gray-600 flex items-center gap-2 mt-1">
-                                <i class="fas fa-map-marker text-amber-400"></i> Seminole Stadium
-                            </p>
-                        </div>
-                        <a href="#" class="bg-slate-700 text-white px-6 py-2 rounded-lg font-bold hover:bg-slate-800 transition-colors whitespace-nowrap">Get Info</a>
-                    </div>
-                </div>
-                <div class="bg-gradient-to-r from-blue-50 to-slate-50 border-l-4 border-amber-500 p-6 rounded-lg hover:shadow-lg transition-all duration-300">
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-2">🎉 Sports Awards Ceremony</h3>
-                            <p class="text-gray-600 font-semibold flex items-center gap-2">
-                                <i class="fas fa-calendar text-blue-700"></i> April 5, 2024 • 6:00 PM
-                            </p>
-                            <p class="text-gray-600 flex items-center gap-2 mt-1">
-                                <i class="fas fa-map-marker text-amber-400"></i> Seminole High School Auditorium
-                            </p>
-                        </div>
-                        <a href="#" class="bg-amber-500 text-slate-900 px-6 py-2 rounded-lg font-bold hover:bg-amber-600 transition-colors whitespace-nowrap">Register</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-16 sm:py-20 bg-gradient-to-b from-blue-50 to-blue-100 rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">📸 Gallery</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&q=80" alt="Basketball Action" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Game Action</h3>
-                </div>
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1575399132335-f5dee5014976?w=400&q=80" alt="Fans Cheering" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Fan Support</h3>
-                </div>
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1513323239048-85aa0900529b?w=400&q=80" alt="Trophy" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Championships</h3>
-                </div>
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80" alt="Team Huddle" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Team Spirit</h3>
-                </div>
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1476480862245-38ade8e3e7ed?w=400&q=80" alt="Training" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Practice & Training</h3>
-                </div>
-                <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer group h-72">
-                    <img src="https://images.unsplash.com/photo-1516383740770-fbdba32f4a71?w=400&q=80" alt="Victory" class="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-400">
-                    <h3 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white px-6 py-4 font-bold text-xl translate-y-16 group-hover:translate-y-0 transition-transform duration-300">Victory</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-16 sm:py-20 bg-gradient-to-r from-slate-900 via-blue-900 to-blue-700 text-white rounded-3xl shadow-xl mx-4 md:mx-8 my-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-white mb-16 pb-4">📊 By the Numbers</h2>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
-                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-amber-400 border-opacity-30 hover:bg-opacity-20 hover:-translate-y-2 transition-all duration-300 text-center">
-                    <h3 class="text-5xl font-black text-amber-400 mb-3">1989</h3>
-                    <p class="text-lg font-semibold opacity-95">Orlando Magic Founded</p>
-                </div>
-                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-amber-400 border-opacity-30 hover:bg-opacity-20 hover:-translate-y-2 transition-all duration-300 text-center">
-                    <h3 class="text-5xl font-black text-amber-400 mb-3">3</h3>
-                    <p class="text-lg font-semibold opacity-95">NBA Finals Appearances</p>
-                </div>
-                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-amber-400 border-opacity-30 hover:bg-opacity-20 hover:-translate-y-2 transition-all duration-300 text-center">
-                    <h3 class="text-5xl font-black text-amber-400 mb-3">100+</h3>
-                    <p class="text-lg font-semibold opacity-95">Years of Excellence</p>
-                </div>
-                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 border border-amber-400 border-opacity-30 hover:bg-opacity-20 hover:-translate-y-2 transition-all duration-300 text-center">
-                    <h3 class="text-5xl font-black text-amber-400 mb-3">1000+</h3>
-                    <p class="text-lg font-semibold opacity-95">Passionate Fans</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter Section -->
-    <section class="py-16 sm:py-20 bg-gradient-to-r from-blue-600 to-slate-900 text-white rounded-3xl mx-4 md:mx-8 my-8">
-        <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-            <h2 class="text-4xl sm:text-5xl font-black mb-4">Stay Updated</h2>
-            <p class="text-lg opacity-90 mb-8">Subscribe to our newsletter for the latest news, events, and updates from Orlando Magic and Seminole High School.</p>
-            <form class="flex flex-col sm:flex-row gap-3">
-                <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-3 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-4 focus:ring-amber-400" required>
-                <button type="submit" class="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-8 py-3 rounded-lg font-bold hover:shadow-xl transition-all duration-300">
-                    Subscribe
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 sm:py-20 bg-gradient-to-b from-blue-50 to-slate-100 rounded-3xl shadow-lg mx-4 md:mx-8 my-8">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center text-4xl sm:text-5xl font-black text-slate-900 mb-16 pb-4">Get In Touch</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                    <h3 class="text-2xl font-bold text-blue-700 mb-4 flex items-center gap-2">
-                        <i class="fas fa-map-marker text-amber-400"></i> Visit Us
-                    </h3>
-                    <p class="text-gray-700 mb-2"><strong>Orlando Magic:</strong></p>
-                    <p class="text-gray-600 mb-4">Amway Center<br>Orlando, FL</p>
-                    <p class="text-gray-700 mb-2"><strong>Seminole High School:</strong></p>
-                    <p class="text-gray-600">Sanford, FL</p>
-                </div>
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                    <h3 class="text-2xl font-bold text-blue-700 mb-4 flex items-center gap-2">
-                        <i class="fas fa-phone text-amber-400"></i> Contact Info
-                    </h3>
-                    <p class="text-gray-700 mb-2"><strong>Phone:</strong></p>
-                    <p class="text-gray-600 mb-4">(407) 123-4567</p>
-                    <p class="text-gray-700 mb-2"><strong>Email:</strong></p>
-                    <p class="text-gray-600">info@orlandonmagic-seminoles.com</p>
-                </div>
-            </div>
-
-            <form class="contact-form bg-white rounded-xl shadow-lg p-8 flex flex-col gap-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" placeholder="Your Full Name" class="px-6 py-4 border-2 border-gray-300 rounded-lg font-semibold focus:outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-200 bg-white transition-all duration-300" required>
-                    <input type="email" placeholder="Your Email" class="px-6 py-4 border-2 border-gray-300 rounded-lg font-semibold focus:outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-200 bg-white transition-all duration-300" required>
-                </div>
-                <input type="text" placeholder="Subject" class="px-6 py-4 border-2 border-gray-300 rounded-lg font-semibold focus:outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-200 bg-white transition-all duration-300" required>
-                <textarea placeholder="Your Message" rows="6" class="px-6 py-4 border-2 border-gray-300 rounded-lg font-semibold focus:outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-200 bg-white transition-all duration-300 resize-none" required></textarea>
-                <button type="submit" class="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-8 py-4 rounded-lg font-bold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-lg">
-                    Send Message
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 text-white py-8 border-t-4 border-amber-400 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-amber-400">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#home" class="hover:text-amber-400 transition-colors">Home</a></li>
-                        <li><a href="#magic" class="hover:text-amber-400 transition-colors">Orlando Magic</a></li>
-                        <li><a href="#seminoles" class="hover:text-amber-400 transition-colors">Seminoles</a></li>
-                        <li><a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-amber-400">Follow Us</h4>
-                    <div class="flex gap-4">
-                        <a href="#" class="hover:text-amber-400 transition-colors text-xl"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="hover:text-amber-400 transition-colors text-xl"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="hover:text-amber-400 transition-colors text-xl"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="hover:text-amber-400 transition-colors text-xl"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-amber-400">Newsletter</h4>
-                    <p class="text-sm text-gray-400 mb-3">Get the latest updates delivered to your inbox.</p>
-                </div>
-            </div>
-            <div class="border-t border-blue-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="font-semibold text-center md:text-left">&copy; 2024 Orlando Magic & Seminole High School. All rights reserved.</p>
-                <div class="flex gap-6 text-sm">
-                    <a href="#" class="hover:text-amber-400 transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-amber-400 transition-colors">Terms of Service</a>
-                    <a href="#" class="hover:text-amber-400 transition-colors">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button -->
-    <button id="scroll-to-top" class="scroll-to-top fixed bottom-8 right-8 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 font-bold text-xl z-40">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <script src="script.js"></script>
+render();
+</script>
 </body>
 </html>
