@@ -44,6 +44,7 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
  <button class="tab" data-tab="players">Players</button>
  <button class="tab" data-tab="games">Games & History</button>
  <button class="tab" data-tab="film">Game Film</button>
+ <button class="tab" data-tab="review">Film Stat Review</button>
 </nav>
 
 <section class="view active" id="dashboard">
@@ -128,6 +129,35 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
   <div class="card span-7">
    <div class="row between"><h2>Film Library</h2><span class="pill" id="filmCount">0 clips</span></div>
    <div id="filmList"><div class="empty">No film added yet. Paste a link or upload a clip.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="review">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Film Stat Review</h2>
+   <p class="muted">Review a saved local video, pause at each play, and approve the statistic with the correct player. Approved events are added to the selected game and season totals.</p>
+   <div class="pill">Assisted review — automatic AI detection is not connected yet</div>
+   <p class="note">This version does not claim to recognize players or detect stats automatically. Hudl/YouTube links may need an exported video file for frame-by-frame review. Uploaded files are available only in this browser.</p>
+  </div>
+  <div class="card span-7">
+   <h2>Video playback</h2>
+   <div class="field"><label>Choose a saved uploaded video</label><select id="reviewFilm"><option value="">Select an uploaded video</option></select></div>
+   <video id="reviewVideo" controls playsinline style="width:100%;max-height:440px;background:#050a12;border-radius:10px;margin-top:12px"></video>
+   <div class="row between" style="margin-top:8px"><span class="muted" id="reviewTime">Timestamp: 0:00</span><button class="secondary" id="captureTime">Use current timestamp</button></div>
+  </div>
+  <div class="card span-5">
+   <h2>Approve a play</h2>
+   <div class="field"><label>Game</label><select id="reviewGame"></select></div>
+   <div class="formgrid" style="margin-top:10px">
+    <div class="field"><label>Player</label><select id="reviewPlayer"></select></div>
+    <div class="field"><label>Period</label><select id="reviewPeriod"><option>1</option><option>2</option><option>3</option><option>4</option><option>OT</option></select></div>
+   </div>
+   <div class="field" style="margin-top:10px"><label>Statistic / event</label><select id="reviewAction"><option value="2PM">2-point make</option><option value="3PM">3-point make</option><option value="FTM">Free throw made</option><option value="2PA">2-point miss</option><option value="3PA">3-point miss</option><option value="FTA">Free throw miss</option><option value="OREB">Offensive rebound</option><option value="DREB">Defensive rebound</option><option value="AST">Assist</option><option value="STL">Steal</option><option value="BLK">Block</option><option value="TOV">Turnover</option><option value="PF">Personal foul</option><option value="CHARGE">Charge taken</option><option value="FOUL_DRAWN">Foul drawn</option></select></div>
+   <div class="field" style="margin-top:10px"><label>Game clock (optional)</label><input id="reviewClock" placeholder="e.g. 4:32"></div>
+   <button id="approveReviewPlay" style="width:100%;margin-top:14px">Approve & add to game stats</button>
+   <p class="note" id="reviewStatus">Choose an uploaded video, then review and approve plays one at a time.</p>
   </div>
  </div>
 </section>
@@ -239,6 +269,44 @@ document.getElementById('saveFilm').onclick=async()=>{
 };
 const originalRender=render;
 render=function(){originalRender();if(document.getElementById('film'))renderFilms()};
+
+
+// Film review helper: timestamped human-approved events are written into the normal game log.
+let reviewObjectUrl=null;
+function refreshReviewSelectors(){
+ const films=getFilms().filter(f=>f.fileKey);
+ const fs=document.getElementById('reviewFilm'),gs=document.getElementById('reviewGame'),ps=document.getElementById('reviewPlayer');
+ if(!fs||!gs||!ps)return;
+ const previous=fs.value;
+ fs.innerHTML='<option value="">Select an uploaded video</option>'+films.map(f=>`<option value="${f.id}">${escapeFilm(f.title||'Uploaded video')}</option>`).join('');
+ if(films.some(f=>f.id===previous))fs.value=previous;
+ gs.innerHTML='<option value="">Select a game</option>'+state.games.map(g=>`<option value="${g.id}">${escapeFilm(g.date)} vs ${escapeFilm(g.opponent)}${g.finished?' (final)':''}</option>`).join('');
+ ps.innerHTML='<option value="">Select player</option>'+state.players.map(p=>`<option value="${p.id}">${escapeFilm(p.name)}${p.number?' #'+escapeFilm(p.number):''}</option>`).join('');
+}
+function fmtVideoTime(seconds){seconds=Math.max(0,Math.floor(seconds||0));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
+const reviewVideo=document.getElementById('reviewVideo');
+const reviewFilmSelect=document.getElementById('reviewFilm');
+reviewFilmSelect.addEventListener('change',async()=>{
+ if(reviewObjectUrl){URL.revokeObjectURL(reviewObjectUrl);reviewObjectUrl=null}
+ reviewVideo.removeAttribute('src');reviewVideo.load();
+ const film=getFilms().find(f=>f.id===reviewFilmSelect.value);if(!film||!film.fileKey)return;
+ try{const file=await getFilmFile(film.fileKey);if(!file){alert('The saved video file could not be found in this browser.');return}reviewObjectUrl=URL.createObjectURL(file);reviewVideo.src=reviewObjectUrl;reviewVideo.load();}
+ catch(e){alert('Could not open this video from browser storage.');}
+});
+reviewVideo.addEventListener('timeupdate',()=>{document.getElementById('reviewTime').textContent='Timestamp: '+fmtVideoTime(reviewVideo.currentTime)});
+document.getElementById('captureTime').onclick=()=>{document.getElementById('reviewClock').value=fmtVideoTime(reviewVideo.currentTime);document.getElementById('reviewStatus').textContent='Timestamp captured. Select the player and event, then approve it.'};
+document.getElementById('approveReviewPlay').onclick=()=>{
+ const gid=document.getElementById('reviewGame').value,pid=document.getElementById('reviewPlayer').value,action=document.getElementById('reviewAction').value;
+ const game=state.games.find(g=>g.id===gid);
+ if(!game){alert('Select a game first.');return}if(game.finished){alert('This game is marked final. Reopen or select an in-progress game to add film-reviewed stats.');return}if(!pid){alert('Select the player who made the play.');return}
+ const film=getFilms().find(f=>f.id===reviewFilmSelect.value);
+ const clock=document.getElementById('reviewClock').value.trim()||fmtVideoTime(reviewVideo.currentTime);
+ const period=document.getElementById('reviewPeriod').value;
+ game.plays.push({id:id(),playerId:pid,action,period,clock,assistId:null,at:new Date().toISOString(),filmId:film?.id||null,source:'film-review'});
+ save();document.getElementById('reviewStatus').textContent=`Approved: ${playerName(pid)} — ${actionLabel(action)} at ${clock}. Game stats updated.`;
+};
+const oldRenderForReview=render;
+render=function(){oldRenderForReview();refreshReviewSelectors()};
 
 render();
 </script>
